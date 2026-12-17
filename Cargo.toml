@@ -2,8 +2,8 @@
 name = "egui-termux-x11-previewer"
 version = "0.1.0"
 edition = "2024"
-description = "Fast, zero-boilerplate egui UI previewer for native Termux:X11 on Android"
-repository = "https://github.com"
+description = "The library to make termux X11 preview your Egui app with a single fn call."
+repository = "https://github.com/kitsay/egui-termux-x11-previewer"
 license = "MIT"
 keywords = ["egui", "termux", "x11", "android", "preview"]
 categories = ["gui", "rendering"]
