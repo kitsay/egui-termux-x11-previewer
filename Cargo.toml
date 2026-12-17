@@ -1,0 +1,16 @@
+[package]
+name = "egui-termux-x11-previewer"
+version = "0.1.0"
+edition = "2024"
+description = "Fast, zero-boilerplate egui UI previewer for native Termux:X11 on Android"
+repository = "https://github.com"
+license = "MIT"
+keywords = ["egui", "termux", "x11", "android", "preview"]
+categories = ["gui", "rendering"]
+
+[dependencies]
+egui = { version = "0.38", default-features = false, features = ["default_fonts"] }
+egui_glow = { version = "0.38", default-features = false }
+khronos-egl = { version = "6", features = ["dynamic"] }
+x11rb = "0.14.0"
+
