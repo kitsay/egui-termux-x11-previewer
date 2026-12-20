@@ -13,33 +13,15 @@ use std::{
 use x11rb::{
     COPY_DEPTH_FROM_PARENT,
     connection::Connection,
-    protocol::xproto::*,
+    protocol::{
+        xinput::{self, ConnectionExt as _, EventMask as XiMask, XIEventMask},
+        xproto::*,
+    },
     rust_connection::{DefaultStream, RustConnection},
     wrapper::ConnectionExt as _,
 };
 
 /// Connects to Termux:X11 and runs the `egui` render loop.
-///
-/// # Note
-/// **Do not edit or touch anything inside this function.** It acts as a static,
-/// self-contained bridge between Termux:X11, Mesa EGL/OpenGL ES 2.0, and `egui`.
-///
-/// ## How It Works
-/// 1. Accepts `draw_fn` (`FnMut(&mut egui::Ui)`) to render your application UI.
-/// 2. Connects to the Termux:X11 display server (`:0`) via its Unix socket.
-/// 3. Calls [`events::handle_x11_event`] to translate X11 input into [`egui::Event`] items.
-/// 4. Calls [`fonts::load_android_fonts`] to load Android system fonts into `egui`.
-///
-/// ## Accessing [`egui::Context`]
-/// If your app ever needs [`egui::Context`] (for floating windows, animations, or global
-/// viewport state), simply call `ui.ctx()` inside your `draw` function:
-///
-/// ```ignore
-/// pub fn draw(ui: &mut egui::Ui, s: &mut State) {
-///     let ctx = ui.ctx();
-///     // ...
-/// }
-/// ```
 pub fn run<F>(scale: f32, mut draw_fn: F) -> Result<(), Box<dyn std::error::Error>>
 where
     F: FnMut(&mut egui::Ui),
@@ -85,6 +67,18 @@ where
         screen.root_visual,
         &CreateWindowAux::new().event_mask(mask),
     )?;
+
+    // Enable XInput 2.2+ multi-touch events if supported by the X server
+    if conn.xinput_xi_query_version(2, 2).is_ok() {
+        let xi_mask = XIEventMask::TOUCH_BEGIN | XIEventMask::TOUCH_UPDATE | XIEventMask::TOUCH_END;
+        let _ = conn.xinput_xi_select_events(
+            win,
+            &[XiMask {
+                deviceid: xinput::Device::ALL.into(),
+                mask: vec![xi_mask],
+            }],
+        );
+    }
 
     let wm_protocols = conn.intern_atom(false, b"WM_PROTOCOLS")?.reply()?.atom;
     let wm_delete = conn.intern_atom(false, b"WM_DELETE_WINDOW")?.reply()?.atom;

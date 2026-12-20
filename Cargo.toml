@@ -3,7 +3,7 @@ name = "egui-termux-x11-previewer"
 version = "0.1.0"
 edition = "2024"
 description = "The library to make termux X11 preview your Egui app with a single fn call."
-repository = "https://github.com/kitsay/egui-termux-x11-previewer"
+repository = "https://github.com"
 license = "MIT"
 keywords = ["egui", "termux", "x11", "android", "preview"]
 categories = ["gui", "rendering"]
@@ -12,5 +12,5 @@ categories = ["gui", "rendering"]
 egui = { version = "0.38", default-features = false, features = ["default_fonts"] }
 egui_glow = { version = "0.38", default-features = false }
 khronos-egl = { version = "6", features = ["dynamic"] }
-x11rb = "0.14.0"
+x11rb = { version = "0.14.0", features = ["xinput"] }
 
