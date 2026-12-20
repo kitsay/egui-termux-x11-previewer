@@ -1,6 +1,6 @@
 [package]
 name = "egui-termux-x11-previewer"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "The library to make termux X11 preview your Egui app with a single fn call."
 repository = "https://github.com"
